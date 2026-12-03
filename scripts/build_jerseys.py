@@ -43,7 +43,6 @@ GRID_CSV = os.path.join(DATA, "source", "nba-jersey-sales-rankings-2001-2026 - G
 SITE = "https://hoopsmatic.com/jerseys/"
 HEADSHOTS = "https://jsierrahoopshype.github.io/nba-headshots/"
 LOGO = HEADSHOTS + "teams/logos/current/svg/%s.svg"
-RACE_TOOL = "https://jsierrahoopshype.github.io/bar-chart-race/"
 ATTENDANCE_TOOL = "https://hoopsmatic.com/nba-attendance/"
 INTL_TYPES = {"Europe only", "Philippines only"}
 # Lists whose source type is relabelled after checking the official release.
@@ -1755,7 +1754,7 @@ def build_records(site, ctx, rec, m):
                        hbars([(face(p["name"]), p["season_points"], "%s on every list" % plural(p["list_points"], "point")) for p in L[:TOP_N]]),
                        [("Player", "name left"), ("Season pts", "num"), ("Every-list pts", "num"), ("Lists", "num"), SPAN, TEAMS],
                        [[face(p["name"]), str(p["season_points"]), str(p["list_points"]), str(p["lists"]), span(p["name"]), teams(p["name"])] for p in L],
-                       'Every-list points apply the same scoring to each U.S. list. Downloads for the <a href="%s">bar chart race tool</a>: <a href="../data/jersey-points-race.csv" download>season ranking points (CSV)</a>, <a href="../data/jersey-points-race-all-lists.csv" download>every-list points (CSV)</a>.' % RACE_TOOL))
+                       'Every-list points apply the same scoring to each U.S. list. Downloads: <a href="../data/jersey-points-race.csv" download>season ranking points (CSV)</a>, <a href="../data/jersey-points-race-all-lists.csv" download>every-list points (CSV)</a>.'))
     L = rec["early"]
     if L:
         rk = L[0]
@@ -2077,10 +2076,10 @@ def build_hub(site, ctx, m, team_summ, season_summ, pva, career, no_votes, rec):
                      "Kept apart from every U.S. count, ranking, move and point total.", sid="international"))
     b.append(section("Records and downloads", '<p><a href="records/">Records: most No. 1 seasons, reigns, climbs, one-list players and same-team duos</a></p>'
                      '<ul class="dl">'
-                     '<li><a href="data/jersey-points-race.csv" download>Season ranking points, cumulative (CSV)</a> for the <a href="%s">bar chart race tool</a></li>'
+                     '<li><a href="data/jersey-points-race.csv" download>Season ranking points, cumulative (CSV)</a></li>'
                      '<li><a href="data/jersey-points-race-all-lists.csv" download>Every-list points, cumulative (CSV)</a></li>'
                      '<li><a href="data/season-rankings.json">Season rankings (JSON)</a> &middot; <a href="data/releases.json">Every list (JSON)</a> &middot; <a href="data/popularity-vs-awards.json">Popularity vs. awards (JSON)</a></li>'
-                     '</ul>' % RACE_TOOL, sid="records"))
+                     '</ul>', sid="records"))
     site.add("", url, page("", url, title, desc, "\n".join(b), indexable=True, nav="hub", share="hub",
                            share_alt="NBA jersey sales rankings card: %s No. 1 in %s, %d U.S. lists since %s" % (latest_no1, latest_s, n_us, y0)), True)
     site.cards.append({"key": "hub", "kind": "hub", "name": "NBA Jersey Sales Rankings", "color": team_color(m, m.sr[latest_s]["rows"][0]["team_slugs"][0]),
